@@ -14,7 +14,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **T4** We pick contract addresses in the frontend code over addresses from the backend, because a hacked backend must not redirect payments. Except for display data (name, date, place, description), which stays in the backend.
 - **T5** We pick holding ticket money in the contract until the event over early payout, because buyers shouldn't have to trust us for refunds. Except when the event is cancelled: then buyers claim their own refund.
 - **T6** We pick Hardhat tests and a deploy script over Remix, because a deployed contract can't be patched. No exception, testnet included.
-- **T7** We pick plain ethers and wagmi over an SDK that needs an API key, because the key may not work where we are. Except for SDK parts that work without one.
 - **T8** We pick a fixed event list in `backend/server.js` over a database, because this is an MVP. Except when someone else has to add events: then ask.
 
 ## Defaults
