@@ -9,7 +9,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 
 ## Tradeoffs
 - **T1** We pick the safer option over the convenient one wherever money, keys or contract addresses are involved, because we judge risk as if already in production, even on testnet. Except when none of those is touched: then pick the simplest.
-- **T4** We pick contract addresses in the frontend code over addresses from the backend, because a hacked backend must not redirect payments. Except for display data (name, date, place, description), which stays in the backend.
 - **T8** We pick a fixed event list in `backend/server.js` over a database, because this is an MVP. Except when someone else has to add events: then ask.
 
 ## Defaults
@@ -17,7 +16,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **D8** An action that can't work now is disabled and the page says why. A failed purchase tells the buyer; details go to the console.
 
 ## Never (and how a machine catches it)
-- **N7** A payment address from the backend. *CI fails if `grep -rnE '0x[0-9a-fA-F]{40}' backend --include=*.js` finds anything.*
 
 ## OPEN (not decided, ask once)
 - Can tickets be resold? Today they can be transferred, which affects who gets a refund.

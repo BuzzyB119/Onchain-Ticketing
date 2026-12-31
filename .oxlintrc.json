@@ -2,6 +2,7 @@
   "jsPlugins": ["./checks/oxlint-plugin.mjs"],
   "ignorePatterns": ["contracts/artifacts/**", "contracts/cache/**"],
   "rules": {
+    "ticketing/contract-address-in-frontend": "error",
     "ticketing/no-api-key": "error",
     "ticketing/no-chain-in-backend": "error",
     "ticketing/pages-in-components": "error"
