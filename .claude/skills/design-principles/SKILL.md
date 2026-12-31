@@ -25,7 +25,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **D8** An action that can't work now is disabled and the page says why. A failed purchase tells the buyer; details go to the console.
 
 ## Never (and how a machine catches it)
-- **N2** The owner withdrawing before the event date or after cancelling. *Hardhat test: both revert.*
 - **N3** A cancelled event where a buyer gets no refund, or gets it twice. *Hardhat test: first claim pays, second reverts.*
 - **N4** A contract deployed with failing tests. *The deploy script runs `npx hardhat test` first and stops if it fails.*
 - **N6** A signing key on the backend. *CI fails if `grep -rnE 'PRIVATE_KEY|Wallet\(' backend --include=*.js` finds anything.*
