@@ -6,6 +6,7 @@
     "ticketing/no-api-key": "error",
     "ticketing/no-chain-in-backend": "error",
     "ticketing/no-database": "error",
+    "ticketing/no-mainnet": "error",
     "ticketing/pages-in-components": "error"
   }
 }

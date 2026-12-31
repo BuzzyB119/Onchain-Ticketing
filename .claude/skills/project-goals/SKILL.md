@@ -29,7 +29,6 @@ Numbers were measured on 2026-12-31. Run the command again before you rely on on
 - Done: 1 or more, after goals 1 to 3 are done. The owner says yes to the launch; an agent never does.
 
 ## What we are not doing
-- No mainnet before goals 1 to 3 are done.
 
 ## OPEN (not decided, ask once)
 - Is there a date for the mainnet launch?
