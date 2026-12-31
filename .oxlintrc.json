@@ -1,0 +1,7 @@
+{
+  "jsPlugins": ["./checks/oxlint-plugin.mjs"],
+  "ignorePatterns": ["contracts/artifacts/**", "contracts/cache/**"],
+  "rules": {
+
+  }
+}
