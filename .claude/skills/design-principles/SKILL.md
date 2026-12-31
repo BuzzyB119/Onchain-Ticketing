@@ -15,7 +15,7 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **T8** We pick a fixed event list in `backend/server.js` over a database, because this is an MVP. Except when someone else has to add events: then ask.
 
 ## Defaults
-- **D1** Contracts use OpenZeppelin, and `_mint`, not `_safeMint` (reentrancy).
+- **D1** Contracts use OpenZeppelin.
 - **D3** The contract emits its own event on deployment and every change, and checks inputs with its own message, even where OpenZeppelin does.
 - **D4** Do the smallest change that solves the task. Keep React, Vite, Tailwind, Express and Solidity.
 - **D7** Every contract change comes with a Hardhat test.
