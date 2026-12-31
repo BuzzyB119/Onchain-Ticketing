@@ -37,6 +37,11 @@ async function subject(name) {
   return {
     name, abi: artifact.abi, file: ast, node: find(ast, 'ContractDefinition', (n) => n.name === name)[0],
     owner, buyer, other, PRICE, reverted, find,
+    async trickyBuyer(again) {
+      const { abi, bytecode } = await hre.artifacts.readArtifact('TrickyBuyer');
+      const tricky = await new ethers.ContractFactory(abi, bytecode, other).deploy(again);
+      return tricky.waitForDeployment();
+    },
     // A fresh copy, one day before its event.
     async deploy() {
       const { timestamp } = await provider.getBlock('latest');

@@ -1,0 +1,9 @@
+{
+  "mutate": ["frontend/src/purchase.js"],
+  "testRunner": "command",
+  "commandRunner": { "command": "node --test frontend/test/purchase.test.mjs" },
+  "ignorePatterns": ["contracts", "backend", ".claude"],
+  "reporters": ["clear-text"],
+  "clearTextReporter": { "allowColor": false, "logTests": false },
+  "thresholds": { "high": 100, "low": 100, "break": 100 }
+}
