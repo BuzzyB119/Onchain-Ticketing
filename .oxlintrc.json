@@ -8,6 +8,7 @@
     "ticketing/no-chain-in-backend": "error",
     "ticketing/no-database": "error",
     "ticketing/no-mainnet": "error",
-    "ticketing/pages-in-components": "error"
+    "ticketing/pages-in-components": "error",
+    "ticketing/purchase-wired": "error"
   }
 }
