@@ -9,7 +9,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 
 ## Tradeoffs
 - **T1** We pick the safer option over the convenient one wherever money, keys or contract addresses are involved, because we judge risk as if already in production, even on testnet. Except when none of those is touched: then pick the simplest.
-- **T2** We pick one contract per event over one for all events, because a mistake in one can't touch another. No exception yet.
 - **T3** We pick minting from the buyer's wallet over minting from a server, because the server then holds no keys and Coinbase's API is restricted in Nigeria. Except for cancel and withdraw, which the owner's wallet signs.
 - **T4** We pick contract addresses in the frontend code over addresses from the backend, because a hacked backend must not redirect payments. Except for display data (name, date, place, description), which stays in the backend.
 - **T8** We pick a fixed event list in `backend/server.js` over a database, because this is an MVP. Except when someone else has to add events: then ask.

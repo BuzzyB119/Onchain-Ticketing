@@ -30,7 +30,6 @@ Numbers were measured on 2026-12-31. Run the command again before you rely on on
 
 ## What we are not doing
 - No minting from the backend and no owner key on a server.
-- No single contract that holds every event.
 - No contract addresses served by the backend.
 - No mainnet before goals 1 to 3 are done.
 - No database for events.
