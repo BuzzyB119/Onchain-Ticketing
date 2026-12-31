@@ -9,7 +9,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 
 ## Tradeoffs
 - **T1** We pick the safer option over the convenient one wherever money, keys or contract addresses are involved, because we judge risk as if already in production, even on testnet. Except when none of those is touched: then pick the simplest.
-- **T8** We pick a fixed event list in `backend/server.js` over a database, because this is an MVP. Except when someone else has to add events: then ask.
 
 ## Defaults
 - **D4** Do the smallest change that solves the task. Keep React, Vite, Tailwind, Express and Solidity.

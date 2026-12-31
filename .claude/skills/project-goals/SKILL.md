@@ -30,7 +30,6 @@ Numbers were measured on 2026-12-31. Run the command again before you rely on on
 
 ## What we are not doing
 - No mainnet before goals 1 to 3 are done.
-- No database for events.
 
 ## OPEN (not decided, ask once)
 - Is there a date for the mainnet launch?
