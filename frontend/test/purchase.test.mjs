@@ -45,3 +45,24 @@ test("the buy button is disabled when buying can't work, and the page says why",
   assert.deepEqual(buyButton({ address: BUYER, loading: true }), { disabled: true, label: 'Processing...', hint: null }, fix);
   assert.deepEqual(buyButton({ address: BUYER, loading: false }), { disabled: false, label: 'Buy with BaseETH', hint: null }, 'A connected buyer must be able to buy.');
 });
+
+test('a buyer pays for exactly the number of tickets asked for, one at a time', async () => {
+  const one = [`mint ${BUYER}`, 'confirmed'];
+  const done = 'tell: Tickets purchased and NFTs minted!';
+  assert.deepEqual(await buy({ quantity: 1 }), ['loading true', ...one, done, 'loading false']);
+  assert.deepEqual(
+    await buy({ quantity: 3 }),
+    ['loading true', ...one, ...one, ...one, done, 'loading false'],
+    'Wrong number of mints, or the next step started too early. Fix: in buyTickets, mint exactly `quantity` times and `await tx.wait()` before the next mint and before the success message.',
+  );
+});
+
+test('nothing starts without a connected wallet', async () => {
+  for (const missing of [{ address: undefined }, { walletClient: undefined }]) {
+    assert.deepEqual(
+      await buy(missing),
+      ['tell: Please connect your wallet.'],
+      'A purchase started without a wallet. Fix: at the top of buyTickets, check both address and walletClient, notify the buyer and return.',
+    );
+  }
+});

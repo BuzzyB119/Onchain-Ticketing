@@ -28,11 +28,16 @@ const run = ([name, [cmd, args, cwd = '.']]) =>
     p.on('close', (code) => resolve({ name, code, out, at: seconds() }));
   });
 
-const results = await Promise.all(
-  Object.entries(jobs)
-    .filter(([, [, args, cwd = '.']]) => !args.at(-1).match(/\.mjs$/) || existsSync(`${cwd}/${args.at(-1)}`))
-    .map(run),
-);
+// Compile once, before the two checks that need the result. Compiling twice at the same time breaks both.
+const compiled = run(['compile contracts', ['npx', ['--no-install', 'hardhat', 'compile'], 'contracts']]);
+const needsContracts = ['deploy gate', 'contract tests'];
+const results = await Promise.all([
+  compiled,
+  ...Object.entries(jobs).map(async (job) => {
+    if (needsContracts.includes(job[0]) && (await compiled).code !== 0) return { name: job[0], code: 1, out: 'Not run: the contracts do not compile.', at: seconds() };
+    return run(job);
+  }),
+]);
 for (const r of results) {
   console.log(`${r.code === 0 ? 'PASS' : 'FAIL'}  ${r.at}s  ${r.name}`);
   if (r.code !== 0) console.log(r.out.replace(/^/gm, '      '));

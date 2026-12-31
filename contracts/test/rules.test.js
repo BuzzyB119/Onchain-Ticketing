@@ -16,6 +16,7 @@ const problem = async (rule, name) => {
     await rule.check(await subject(name));
     return null;
   } catch (e) {
+    if (!(e instanceof assert.AssertionError)) throw e; // a crash is not a verdict
     return `${name}: ${e.message.split('\n')[0]}\n  Fix: ${rule.fix}`;
   } finally {
     await rpc('evm_revert', snapshot);
