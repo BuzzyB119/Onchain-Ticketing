@@ -15,7 +15,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **T8** We pick a fixed event list in `backend/server.js` over a database, because this is an MVP. Except when someone else has to add events: then ask.
 
 ## Defaults
-- **D1** Contracts use OpenZeppelin.
 - **D4** Do the smallest change that solves the task. Keep React, Vite, Tailwind, Express and Solidity.
 - **D8** An action that can't work now is disabled and the page says why. A failed purchase tells the buyer; details go to the console.
 
