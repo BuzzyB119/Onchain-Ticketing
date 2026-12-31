@@ -1,0 +1,14 @@
+{
+  "name": "onchain-ticketing-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix contracts",
+    "check": "node checks/run.mjs",
+    "mutation": "stryker run"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.3.0",
+    "oxlint": "^1.100.0"
+  }
+}

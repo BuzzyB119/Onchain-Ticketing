@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useAccount, useWalletClient } from 'wagmi';
 import * as ethers from 'ethers';
+import { buyButton, buyTickets } from '../purchase';
 
 const TICKET_NFT_ADDRESS = '0x2E305262DDeb87f372BA6BA5C8Fb209ba012aBC3';
 const TICKET_NFT_ABI = [
@@ -597,30 +598,21 @@ function TicketPurchase() {
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
 
-  const handlePurchase = async () => {
-    if (!address || !walletClient) {
-      alert('Please connect your wallet.');
-      return;
-    }
-    setLoading(true);
-    try {
-      const provider = new ethers.BrowserProvider(walletClient);
-      const signer = await provider.getSigner();
-      const contract = new ethers.Contract(TICKET_NFT_ADDRESS, TICKET_NFT_ABI, signer);
+  const button = buyButton({ address, loading });
 
-      for (let i = 0; i < quantity; i++) {
-        const tx = await contract.mint(address);
-        await tx.wait();
-      }
-
-      alert('Tickets purchased and NFTs minted!');
-    } catch (error) {
-      console.error('Error purchasing tickets:', error);
-      alert('Purchase failed. Check console for details.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const handlePurchase = () =>
+    buyTickets({
+      address,
+      walletClient,
+      quantity,
+      connect: async (client) => {
+        const signer = await new ethers.BrowserProvider(client).getSigner();
+        return new ethers.Contract(TICKET_NFT_ADDRESS, TICKET_NFT_ABI, signer);
+      },
+      notify: (message) => alert(message),
+      log: console.error,
+      setLoading,
+    });
 
   return (
     <div className="p-4 max-w-4xl mx-auto">
@@ -637,14 +629,12 @@ function TicketPurchase() {
       </label>
       <button
         onClick={handlePurchase}
-        disabled={!address || loading}
+        disabled={button.disabled}
         className="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 disabled:bg-gray-400"
       >
-        {loading ? 'Processing...' : 'Buy with BaseETH'}
+        {button.label}
       </button>
-      {!address && (
-        <p className="mt-2 text-red-500">Please connect your wallet to purchase tickets.</p>
-      )}
+      {button.hint && <p className="mt-2 text-red-500">{button.hint}</p>}
     </div>
   );
 }

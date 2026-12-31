@@ -2,9 +2,9 @@
 pragma solidity 0.8.26;
 
 import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/access/Ownable2Step.sol";
 
-contract TicketNFT is ERC721, Ownable {
+contract TicketNFT is ERC721, Ownable2Step {
     uint256 private _tokenIdCounter;
 
     event TicketMinted(address indexed to, uint256 indexed tokenId);

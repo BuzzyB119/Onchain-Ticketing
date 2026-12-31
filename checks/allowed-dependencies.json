@@ -1,0 +1,30 @@
+{
+  "package.json": [
+    "@stryker-mutator/core",
+    "oxlint"
+  ],
+  "frontend/package.json": [
+    "@coinbase/onchainkit",
+    "@tanstack/react-query",
+    "@vitejs/plugin-react",
+    "axios",
+    "ethers",
+    "react",
+    "react-dom",
+    "react-router-dom",
+    "viem",
+    "vite",
+    "wagmi"
+  ],
+  "backend/package.json": [
+    "axios",
+    "cors",
+    "dotenv",
+    "express"
+  ],
+  "contracts/package.json": [
+    "@openzeppelin/contracts",
+    "ethers",
+    "hardhat"
+  ]
+}
