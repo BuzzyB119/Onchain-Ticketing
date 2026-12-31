@@ -30,7 +30,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **N2** The owner withdrawing before the event date or after cancelling. *Hardhat test: both revert.*
 - **N3** A cancelled event where a buyer gets no refund, or gets it twice. *Hardhat test: first claim pays, second reverts.*
 - **N4** A contract deployed with failing tests. *The deploy script runs `npx hardhat test` first and stops if it fails.*
-- **N5** A private key or API key in the repo. *CI runs gitleaks, and fails if `git ls-files | grep -E '(^|/)\.env$'` prints anything.*
 - **N6** A signing key on the backend. *CI fails if `grep -rnE 'PRIVATE_KEY|Wallet\(' backend --include=*.js` finds anything.*
 - **N7** A payment address from the backend. *CI fails if `grep -rnE '0x[0-9a-fA-F]{40}' backend --include=*.js` finds anything.*
 
