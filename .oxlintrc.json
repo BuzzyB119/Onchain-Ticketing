@@ -3,6 +3,7 @@
   "ignorePatterns": ["contracts/artifacts/**", "contracts/cache/**"],
   "rules": {
     "ticketing/contract-address-in-frontend": "error",
+    "ticketing/layers": "error",
     "ticketing/no-api-key": "error",
     "ticketing/no-chain-in-backend": "error",
     "ticketing/no-database": "error",
