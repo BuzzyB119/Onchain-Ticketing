@@ -11,7 +11,7 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **T1** We pick the safer option over the convenient one wherever money, keys or contract addresses are involved, because we judge risk as if already in production, even on testnet. Except when none of those is touched: then pick the simplest.
 
 ## Defaults
-- **D4** Do the smallest change that solves the task. Keep React, Vite, Tailwind, Express and Solidity.
+- **D4** Do the smallest change that solves the task.
 - **D8** An action that can't work now is disabled and the page says why. A failed purchase tells the buyer; details go to the console.
 
 ## Never (and how a machine catches it)
