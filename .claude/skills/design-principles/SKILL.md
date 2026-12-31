@@ -18,7 +18,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **D1** Contracts use OpenZeppelin, one exact compiler version, and `_mint`, not `_safeMint` (reentrancy).
 - **D3** The contract emits its own event on deployment and every change, and checks inputs with its own message, even where OpenZeppelin does.
 - **D4** Do the smallest change that solves the task. Keep React, Vite, Tailwind, Express and Solidity.
-- **D6** Pages and widgets go in `frontend/src/components/`, not in `frontend/src/`.
 - **D7** Every contract change comes with a Hardhat test.
 - **D8** An action that can't work now is disabled and the page says why. A failed purchase tells the buyer; details go to the console.
 
