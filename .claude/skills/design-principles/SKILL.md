@@ -12,7 +12,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **T2** We pick one contract per event over one for all events, because a mistake in one can't touch another. No exception yet.
 - **T3** We pick minting from the buyer's wallet over minting from a server, because the server then holds no keys and Coinbase's API is restricted in Nigeria. Except for cancel and withdraw, which the owner's wallet signs.
 - **T4** We pick contract addresses in the frontend code over addresses from the backend, because a hacked backend must not redirect payments. Except for display data (name, date, place, description), which stays in the backend.
-- **T5** We pick holding ticket money in the contract until the event over early payout, because buyers shouldn't have to trust us for refunds. Except when the event is cancelled: then buyers claim their own refund.
 - **T6** We pick Hardhat tests and a deploy script over Remix, because a deployed contract can't be patched. No exception, testnet included.
 - **T8** We pick a fixed event list in `backend/server.js` over a database, because this is an MVP. Except when someone else has to add events: then ask.
 
@@ -25,7 +24,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **D8** An action that can't work now is disabled and the page says why. A failed purchase tells the buyer; details go to the console.
 
 ## Never (and how a machine catches it)
-- **N3** A cancelled event where a buyer gets no refund, or gets it twice. *Hardhat test: first claim pays, second reverts.*
 - **N4** A contract deployed with failing tests. *The deploy script runs `npx hardhat test` first and stops if it fails.*
 - **N6** A signing key on the backend. *CI fails if `grep -rnE 'PRIVATE_KEY|Wallet\(' backend --include=*.js` finds anything.*
 - **N7** A payment address from the backend. *CI fails if `grep -rnE '0x[0-9a-fA-F]{40}' backend --include=*.js` finds anything.*
