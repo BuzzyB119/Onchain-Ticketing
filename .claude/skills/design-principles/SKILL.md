@@ -5,16 +5,12 @@ description: How we choose between two good options in this repo. Use before ask
 
 # Design principles
 
-If two lines conflict, T1 wins. Name the line you used, for example "T3".
+- **Safety**: we pick the safer option over the convenient one wherever money, keys or contract addresses are involved, because we judge risk as if already in production, even on testnet. If none of those is touched, pick the simplest.
+- **Smallest change**: do the smallest change that solves the task.
 
-## Tradeoffs
-- **T1** We pick the safer option over the convenient one wherever money, keys or contract addresses are involved, because we judge risk as if already in production, even on testnet. Except when none of those is touched: then pick the simplest.
-
-## Defaults
-- **D4** Do the smallest change that solves the task.
-
-## Never (and how a machine catches it)
+If they conflict, Safety wins.
 
 ## OPEN (not decided, ask once)
 - Can tickets be resold? Today they can be transferred, which affects who gets a refund.
-- Is the price in ETH or dollars? Is there a seat limit? What happens to the money if the owner disappears or an event is postponed?
+- Is the price in ETH or dollars? Is an overpayment refused or kept? Is there a seat limit?
+- Until when can the owner cancel? What happens to the money if the owner disappears or an event is postponed?
