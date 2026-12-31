@@ -21,7 +21,7 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 - **D2** The contract uses `Ownable2Step`: a transfer to a wrong address would lock the money. Fix compile errors; don't fall back to `Ownable`.
 - **D3** The contract emits its own event on deployment and every change, and checks inputs with its own message, even where OpenZeppelin does.
 - **D4** Do the smallest change that solves the task. Keep React, Vite, Tailwind, Express and Solidity.
-- **D5** Dependencies no code uses yet start on the current major. Check that they install together.
+- **D5** Dependencies no code uses yet start on the current major.
 - **D6** Pages and widgets go in `frontend/src/components/`, not in `frontend/src/`.
 - **D7** Every contract change comes with a Hardhat test.
 - **D8** An action that can't work now is disabled and the page says why. A failed purchase tells the buyer; details go to the console.
