@@ -3,6 +3,7 @@
   "ignorePatterns": ["contracts/artifacts/**", "contracts/cache/**"],
   "rules": {
     "ticketing/no-api-key": "error",
+    "ticketing/no-chain-in-backend": "error",
     "ticketing/pages-in-components": "error"
   }
 }
