@@ -18,7 +18,6 @@ If two lines conflict, T1 wins. Name the line you used, for example "T3".
 
 ## Defaults
 - **D1** Contracts use OpenZeppelin, one exact compiler version, and `_mint`, not `_safeMint` (reentrancy).
-- **D2** The contract uses `Ownable2Step`: a transfer to a wrong address would lock the money. Fix compile errors; don't fall back to `Ownable`.
 - **D3** The contract emits its own event on deployment and every change, and checks inputs with its own message, even where OpenZeppelin does.
 - **D4** Do the smallest change that solves the task. Keep React, Vite, Tailwind, Express and Solidity.
 - **D6** Pages and widgets go in `frontend/src/components/`, not in `frontend/src/`.
